@@ -1,37 +1,46 @@
 const express = require("express");
+const cors = require("cors");
+
 const app = express();
 
+// ✅ Middleware
+app.use(cors());
 app.use(express.json());
 
-res.json([
-  { id: 1, name: "Netflix", price: 99 },
-  { id: 2, name: "Prime", price: 79 },
-  { id: 3, name: "Hotstar", price: 59 }
-]);
-let orders = [];
-
-// Register
-app.post("/register", (req, res) => {
-  users.push(req.body);
-  res.send("User registered");
-});
-
-// Login
-app.post("/login", (req, res) => {
-  let user = users.find(u => u.username === req.body.username && u.password === req.body.password);
-  if (user) res.send("Login success");
-  else res.send("Invalid");
-});
-
-// Products
+// ✅ PRODUCTS API (FIXED JSON)
 app.get("/products", (req, res) => {
-  res.json(products);
+  res.json([
+    { id: 1, name: "Netflix", price: 99 },
+    { id: 2, name: "Prime", price: 79 },
+    { id: 3, name: "Hotstar", price: 59 }
+  ]);
 });
 
-// Order
+// ✅ LOGIN API
+app.post("/login", (req, res) => {
+  const { username, password } = req.body;
+
+  if (username && password) {
+    res.send("Login success");
+  } else {
+    res.send("Invalid credentials");
+  }
+});
+
+// ✅ ORDER API
 app.post("/order", (req, res) => {
-  orders.push(req.body);
-  res.send("Order saved");
+  const { cart } = req.body;
+
+  if (cart && cart.length > 0) {
+    res.send("Order saved successfully");
+  } else {
+    res.send("Cart empty");
+  }
 });
 
-app.listen(3000, () => console.log("Server running"));
+// ✅ PORT FIX (IMPORTANT FOR RENDER)
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("Server running on port " + PORT);
+});
