@@ -3,13 +3,11 @@ const app = express();
 
 app.use(express.json());
 
-let users = [];
-let products = [
+res.json([
   { id: 1, name: "Netflix", price: 99 },
   { id: 2, name: "Prime", price: 79 },
   { id: 3, name: "Hotstar", price: 59 }
-];
-
+]);
 let orders = [];
 
 // Register
